@@ -15,15 +15,15 @@ class DepartemenSeeder extends Seeder
     {
         Departemen::create([
             'kode' => 'D001',
-            'nama' => 'Technology & Infomation',
+            'nama' => 'Infrastruktur dan Aplikasi',
         ]);
         Departemen::create([
             'kode' => 'D002',
-            'nama' => 'Marketing',
+            'nama' => 'Statistika',
         ]);
         Departemen::create([
             'kode' => 'D003',
-            'nama' => 'Human Resource',
+            'nama' => 'Informasi dan Komunikasi',
         ]);
     }
 }

@@ -41,11 +41,17 @@ class PresensiController extends Controller
         $langtitudeKantor = $lokasiKantor->latitude;
         $longtitudeKantor = $lokasiKantor->longitude;
         $lokasiUser = explode(",", $lokasi);
-        $langtitudeUser = $lokasiUser[0];
-        $longtitudeUser = $lokasiUser[1];
+        $langtitudeUser = trim($lokasiUser[0]);
+        $longtitudeUser = trim($lokasiUser[1]);
 
-        $jarak = round($this->validation_radius_presensi($langtitudeKantor, $longtitudeKantor, $langtitudeUser, $longtitudeUser), 2);
-        if ($jarak > 33) {
+        $jarak = round($this->validation_radius_presensi(
+            $langtitudeKantor,
+            $longtitudeKantor,
+            $langtitudeUser,
+            $longtitudeUser
+        ), 2);
+
+        if ($jarak > $lokasiKantor->radius) { // pake radius dari DB
             return response()->json([
                 'status' => 500,
                 'success' => false,
